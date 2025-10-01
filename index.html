@@ -39,6 +39,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            cursor: pointer;
         }
 
         .logo-icon {
@@ -57,6 +58,7 @@
             font-weight: bold;
             font-size: 18px;
             transition: color 0.3s;
+            cursor: pointer;
         }
 
         .nav-menu a:hover {
@@ -168,6 +170,7 @@
             padding: 25px;
             text-align: center;
             transition: transform 0.3s;
+            cursor: pointer;
         }
 
         .activity-card:hover {
@@ -202,18 +205,22 @@
             font-size: 16px;
         }
 
+        /* Page System */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
         /* Learning Page Styles */
         .learning-page {
-            display: none;
             background: white;
             border-radius: 20px;
             padding: 40px;
             margin: 20px;
             min-height: 500px;
-        }
-
-        .learning-page.active {
-            display: block;
         }
 
         .back-btn {
@@ -261,6 +268,105 @@
             font-size: 14px;
         }
 
+        /* Lesson Activity Page */
+        .lesson-activity {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .vocab-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .vocab-card:hover {
+            transform: scale(1.1);
+        }
+
+        .vocab-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .vocab-word {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .vocab-translation {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* About & Contact Pages */
+        .content-page {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px;
+            line-height: 1.8;
+        }
+
+        .content-page h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .content-page h3 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .content-page p {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .feature-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .contact-info {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
         @media (max-width: 768px) {
             .nav-menu {
                 flex-direction: column;
@@ -282,19 +388,20 @@
     </style>
 </head>
 <body>
-    <div id="homePage">
+    <!-- Home Page -->
+    <div id="homePage" class="page active">
         <header class="header">
             <div class="header-content">
-                <div class="logo">
+                <div class="logo" onclick="showPage('homePage')">
                     <span class="logo-icon">🌍</span>
                     <span>KidsLingo</span>
                 </div>
                 <nav>
                     <ul class="nav-menu">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#languages">Languages</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a onclick="showPage('homePage')">Home</a></li>
+                        <li><a onclick="scrollToLanguages()">Languages</a></li>
+                        <li><a onclick="showPage('aboutPage')">About</a></li>
+                        <li><a onclick="showPage('contactPage')">Contact</a></li>
                     </ul>
                 </nav>
             </div>
@@ -305,7 +412,7 @@
             <p>Free educational games and activities for kids ages 5-12</p>
         </section>
 
-        <div class="container">
+        <div class="container" id="languagesSection">
             <h2 class="section-title">Choose Your Language Adventure!</h2>
             
             <div class="language-grid">
@@ -355,32 +462,32 @@
             <div class="activities-section">
                 <h2 class="section-title">Learning Activities</h2>
                 <div class="activity-grid">
-                    <div class="activity-card">
+                    <div class="activity-card" onclick="alert('🎮 Interactive Games\n\nPlay memory games, matching puzzles, and word challenges to learn vocabulary in a fun way!')">
                         <div class="activity-icon">🎮</div>
                         <h4>Interactive Games</h4>
                         <p>Play fun games while learning new words</p>
                     </div>
-                    <div class="activity-card">
+                    <div class="activity-card" onclick="alert('🎵 Songs & Music\n\nSing along to catchy tunes and learn pronunciation naturally through music and rhythm!')">
                         <div class="activity-icon">🎵</div>
                         <h4>Songs & Music</h4>
                         <p>Sing along and learn pronunciation</p>
                     </div>
-                    <div class="activity-card">
+                    <div class="activity-card" onclick="alert('📚 Stories\n\nRead exciting illustrated stories in different languages with audio support and translations!')">
                         <div class="activity-icon">📚</div>
                         <h4>Stories</h4>
                         <p>Read exciting stories in different languages</p>
                     </div>
-                    <div class="activity-card">
+                    <div class="activity-card" onclick="alert('🎨 Creative Arts\n\nDraw, color, and create art projects while learning new vocabulary and cultural traditions!')">
                         <div class="activity-icon">🎨</div>
                         <h4>Creative Arts</h4>
                         <p>Draw, color and create while learning</p>
                     </div>
-                    <div class="activity-card">
+                    <div class="activity-card" onclick="alert('🏆 Quizzes\n\nTest your knowledge with fun quizzes, earn points, collect badges, and track your progress!')">
                         <div class="activity-icon">🏆</div>
                         <h4>Quizzes</h4>
                         <p>Test your knowledge and earn badges</p>
                     </div>
-                    <div class="activity-card">
+                    <div class="activity-card" onclick="alert('👥 Practice Speaking\n\nLearn proper pronunciation with voice exercises and speaking practice activities!')">
                         <div class="activity-icon">👥</div>
                         <h4>Practice Speaking</h4>
                         <p>Learn to speak with confidence</p>
@@ -391,106 +498,706 @@
 
         <footer class="footer">
             <p>🌟 KidsLingo - Making Language Learning Fun and Free for All Children 🌟</p>
-            <p>© 2024 KidsLingo. All rights reserved. | Safe, Educational, Ad-Free</p>
+            <p>© 2025 KidsLingo. All rights reserved. | Safe, Educational, Ad-Free</p>
         </footer>
     </div>
 
-    <!-- Learning Pages (Hidden by default) -->
-    <div id="learningPage" class="learning-page container">
-        <button class="back-btn" onclick="goBack()">← Back to Home</button>
-        <h1 id="languageTitle" style="color: #667eea; text-align: center; margin-bottom: 20px;"></h1>
-        <p style="text-align: center; font-size: 20px; color: #666; margin-bottom: 40px;">Choose a lesson to start learning!</p>
+    <!-- Learning Page -->
+    <div id="learningPage" class="page">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo" onclick="showPage('homePage')">
+                    <span class="logo-icon">🌍</span>
+                    <span>KidsLingo</span>
+                </div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a onclick="showPage('homePage')">Home</a></li>
+                        <li><a onclick="showPage('homePage'); setTimeout(scrollToLanguages, 100)">Languages</a></li>
+                        <li><a onclick="showPage('aboutPage')">About</a></li>
+                        <li><a onclick="showPage('contactPage')">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
         
-        <div class="lesson-grid" id="lessonGrid">
-            <!-- Lessons will be dynamically added here -->
+        <div class="learning-page container">
+            <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+            <h1 id="languageTitle" style="color: #667eea; text-align: center; margin-bottom: 20px;"></h1>
+            <p style="text-align: center; font-size: 20px; color: #666; margin-bottom: 40px;">Choose a lesson to start learning!</p>
+            
+            <div class="lesson-grid" id="lessonGrid"></div>
+        </div>
+    </div>
+
+    <!-- Lesson Activity Page -->
+    <div id="lessonPage" class="page">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo" onclick="showPage('homePage')">
+                    <span class="logo-icon">🌍</span>
+                    <span>KidsLingo</span>
+                </div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a onclick="showPage('homePage')">Home</a></li>
+                        <li><a onclick="showPage('homePage'); setTimeout(scrollToLanguages, 100)">Languages</a></li>
+                        <li><a onclick="showPage('aboutPage')">About</a></li>
+                        <li><a onclick="showPage('contactPage')">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="lesson-activity container">
+            <button class="back-btn" onclick="backToLessons()">← Back to Lessons</button>
+            <h1 id="lessonTitle" style="color: #667eea; text-align: center; margin-bottom: 10px;"></h1>
+            <p id="lessonDesc" style="text-align: center; font-size: 18px; color: #666; margin-bottom: 40px;"></p>
+            
+            <div class="vocab-grid" id="vocabGrid"></div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="aboutPage" class="page">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo" onclick="showPage('homePage')">
+                    <span class="logo-icon">🌍</span>
+                    <span>KidsLingo</span>
+                </div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a onclick="showPage('homePage')">Home</a></li>
+                        <li><a onclick="showPage('homePage'); setTimeout(scrollToLanguages, 100)">Languages</a></li>
+                        <li><a onclick="showPage('aboutPage')">About</a></li>
+                        <li><a onclick="showPage('contactPage')">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="content-page container">
+            <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+            <h2>About KidsLingo</h2>
+            <p>Welcome to KidsLingo, a free educational platform designed to make language learning fun and accessible for children aged 5-12 years old!</p>
+            
+            <h3>Our Mission</h3>
+            <p>We believe that every child deserves access to quality language education. Our mission is to provide engaging, interactive, and completely free language learning resources that help children develop multilingual skills from an early age.</p>
+            
+            <h3>Why Choose KidsLingo?</h3>
+            <ul class="feature-list">
+                <li>100% Free - No hidden costs, no subscriptions</li>
+                <li>Ad-Free Experience - Safe browsing for children</li>
+                <li>Interactive Learning - Games, songs, and activities</li>
+                <li>Multiple Languages - Spanish, French, German, Chinese, Japanese, and Italian</li>
+                <li>Age-Appropriate Content - Designed specifically for kids 5-12</li>
+                <li>Self-Paced Learning - Learn at your own speed</li>
+                <li>Fun & Engaging - Learning feels like playing</li>
+                <li>Cultural Awareness - Learn about different cultures</li>
+            </ul>
+
+            <h3>How It Works</h3>
+            <p>Children can choose any language they want to learn and explore various lessons covering topics like colors, numbers, family, food, animals, and greetings. Each lesson includes interactive vocabulary cards with audio pronunciation, engaging games, and fun activities.</p>
+
+            <h3>Safe & Secure</h3>
+            <p>KidsLingo is designed with child safety in mind. We don't collect personal information, display ads, or include any external links that could lead children away from our safe learning environment.</p>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contactPage" class="page">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo" onclick="showPage('homePage')">
+                    <span class="logo-icon">🌍</span>
+                    <span>KidsLingo</span>
+                </div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a onclick="showPage('homePage')">Home</a></li>
+                        <li><a onclick="showPage('homePage'); setTimeout(scrollToLanguages, 100)">Languages</a></li>
+                        <li><a onclick="showPage('aboutPage')">About</a></li>
+                        <li><a onclick="showPage('contactPage')">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="content-page container">
+            <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
+            <h2>Contact Us</h2>
+            <p>We'd love to hear from you! Whether you have questions, suggestions, or feedback about KidsLingo, please don't hesitate to reach out.</p>
+            
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p><strong>📧 Email:</strong> hello@kidslingo.com</p>
+                <p><strong>💬 Support:</strong> support@kidslingo.com</p>
+                <p><strong>🌐 Website:</strong> www.kidslingo.com</p>
+            </div>
+
+            <h3>For Parents & Educators</h3>
+            <p>Are you a parent or educator interested in using KidsLingo in your classroom or home? We'd love to hear how we can better serve your needs. Feel free to reach out with any questions or suggestions for new features!</p>
+
+            <h3>Report Issues</h3>
+            <p>If you encounter any technical issues or bugs while using KidsLingo, please let us know so we can fix them quickly and improve the experience for all users.</p>
+
+            <h3>Partnerships & Collaborations</h3>
+            <p>Interested in partnering with KidsLingo or contributing educational content? We're always looking for ways to expand our offerings and reach more children worldwide.</p>
+
+            <h3>Follow Us</h3>
+            <p>Stay updated with new lessons, languages, and features by following us on social media!</p>
+            <p style="font-size: 32px; text-align: center; margin-top: 20px;">
+                📘 Facebook | 🐦 Twitter | 📷 Instagram | 🎥 YouTube
+            </p>
         </div>
     </div>
 
     <script>
+        let currentLanguage = '';
+
         const lessons = {
             spanish: [
-                { title: '🎨 Colors', desc: 'Learn colors in Spanish' },
-                { title: '🔢 Numbers 1-10', desc: 'Count from uno to diez' },
-                { title: '👨‍👩‍👧‍👦 Family', desc: 'Learn family members' },
-                { title: '🍎 Food & Fruits', desc: 'Discover delicious foods' },
-                { title: '🐶 Animals', desc: 'Meet cute animals' },
-                { title: '👋 Greetings', desc: 'Say hello and goodbye' }
+                { 
+                    title: '🎨 Colors', 
+                    desc: 'Learn colors in Spanish',
+                    vocab: [
+                        { icon: '🔴', word: 'Rojo', translation: 'Red' },
+                        { icon: '🔵', word: 'Azul', translation: 'Blue' },
+                        { icon: '🟢', word: 'Verde', translation: 'Green' },
+                        { icon: '🟡', word: 'Amarillo', translation: 'Yellow' },
+                        { icon: '🟠', word: 'Naranja', translation: 'Orange' },
+                        { icon: '🟣', word: 'Morado', translation: 'Purple' },
+                        { icon: '⚫', word: 'Negro', translation: 'Black' },
+                        { icon: '⚪', word: 'Blanco', translation: 'White' }
+                    ]
+                },
+                { 
+                    title: '🔢 Numbers 1-10', 
+                    desc: 'Count from uno to diez',
+                    vocab: [
+                        { icon: '1️⃣', word: 'Uno', translation: 'One' },
+                        { icon: '2️⃣', word: 'Dos', translation: 'Two' },
+                        { icon: '3️⃣', word: 'Tres', translation: 'Three' },
+                        { icon: '4️⃣', word: 'Cuatro', translation: 'Four' },
+                        { icon: '5️⃣', word: 'Cinco', translation: 'Five' },
+                        { icon: '6️⃣', word: 'Seis', translation: 'Six' },
+                        { icon: '7️⃣', word: 'Siete', translation: 'Seven' },
+                        { icon: '8️⃣', word: 'Ocho', translation: 'Eight' },
+                        { icon: '9️⃣', word: 'Nueve', translation: 'Nine' },
+                        { icon: '🔟', word: 'Diez', translation: 'Ten' }
+                    ]
+                },
+                { 
+                    title: '👨‍👩‍👧‍👦 Family', 
+                    desc: 'Learn family members',
+                    vocab: [
+                        { icon: '👨', word: 'Padre', translation: 'Father' },
+                        { icon: '👩', word: 'Madre', translation: 'Mother' },
+                        { icon: '👦', word: 'Hijo', translation: 'Son' },
+                        { icon: '👧', word: 'Hija', translation: 'Daughter' },
+                        { icon: '👴', word: 'Abuelo', translation: 'Grandfather' },
+                        { icon: '👵', word: 'Abuela', translation: 'Grandmother' }
+                    ]
+                },
+                { 
+                    title: '🍎 Food & Fruits', 
+                    desc: 'Discover delicious foods',
+                    vocab: [
+                        { icon: '🍎', word: 'Manzana', translation: 'Apple' },
+                        { icon: '🍌', word: 'Plátano', translation: 'Banana' },
+                        { icon: '🍊', word: 'Naranja', translation: 'Orange' },
+                        { icon: '🍇', word: 'Uvas', translation: 'Grapes' },
+                        { icon: '🍓', word: 'Fresa', translation: 'Strawberry' },
+                        { icon: '🍉', word: 'Sandía', translation: 'Watermelon' }
+                    ]
+                },
+                { 
+                    title: '🐶 Animals', 
+                    desc: 'Meet cute animals',
+                    vocab: [
+                        { icon: '🐶', word: 'Perro', translation: 'Dog' },
+                        { icon: '🐱', word: 'Gato', translation: 'Cat' },
+                        { icon: '🐦', word: 'Pájaro', translation: 'Bird' },
+                        { icon: '🐟', word: 'Pez', translation: 'Fish' },
+                        { icon: '🐰', word: 'Conejo', translation: 'Rabbit' },
+                        { icon: '🐴', word: 'Caballo', translation: 'Horse' }
+                    ]
+                },
+                { 
+                    title: '👋 Greetings', 
+                    desc: 'Say hello and goodbye',
+                    vocab: [
+                        { icon: '👋', word: 'Hola', translation: 'Hello' },
+                        { icon: '👋', word: 'Adiós', translation: 'Goodbye' },
+                        { icon: '🌅', word: 'Buenos días', translation: 'Good morning' },
+                        { icon: '🌆', word: 'Buenas tardes', translation: 'Good afternoon' },
+                        { icon: '🌙', word: 'Buenas noches', translation: 'Good night' },
+                        { icon: '🙏', word: 'Gracias', translation: 'Thank you' }
+                    ]
+                }
             ],
             french: [
-                { title: '🎨 Les Couleurs', desc: 'Learn colors in French' },
-                { title: '🔢 Les Nombres', desc: 'Count from un to dix' },
-                { title: '👨‍👩‍👧‍👦 La Famille', desc: 'Learn family members' },
-                { title: '🍎 La Nourriture', desc: 'Discover French foods' },
-                { title: '🐶 Les Animaux', desc: 'Meet animals' },
-                { title: '👋 Les Salutations', desc: 'Say bonjour!' }
+                { 
+                    title: '🎨 Les Couleurs', 
+                    desc: 'Learn colors in French',
+                    vocab: [
+                        { icon: '🔴', word: 'Rouge', translation: 'Red' },
+                        { icon: '🔵', word: 'Bleu', translation: 'Blue' },
+                        { icon: '🟢', word: 'Vert', translation: 'Green' },
+                        { icon: '🟡', word: 'Jaune', translation: 'Yellow' },
+                        { icon: '🟠', word: 'Orange', translation: 'Orange' },
+                        { icon: '🟣', word: 'Violet', translation: 'Purple' }
+                    ]
+                },
+                { 
+                    title: '🔢 Les Nombres', 
+                    desc: 'Count from un to dix',
+                    vocab: [
+                        { icon: '1️⃣', word: 'Un', translation: 'One' },
+                        { icon: '2️⃣', word: 'Deux', translation: 'Two' },
+                        { icon: '3️⃣', word: 'Trois', translation: 'Three' },
+                        { icon: '4️⃣', word: 'Quatre', translation: 'Four' },
+                        { icon: '5️⃣', word: 'Cinq', translation: 'Five' },
+                        { icon: '6️⃣', word: 'Six', translation: 'Six' },
+                        { icon: '7️⃣', word: 'Sept', translation: 'Seven' },
+                        { icon: '8️⃣', word: 'Huit', translation: 'Eight' },
+                        { icon: '9️⃣', word: 'Neuf', translation: 'Nine' },
+                        { icon: '🔟', word: 'Dix', translation: 'Ten' }
+                    ]
+                },
+                { 
+                    title: '👨‍👩‍👧‍👦 La Famille', 
+                    desc: 'Learn family members',
+                    vocab: [
+                        { icon: '👨', word: 'Père', translation: 'Father' },
+                        { icon: '👩', word: 'Mère', translation: 'Mother' },
+                        { icon: '👦', word: 'Fils', translation: 'Son' },
+                        { icon: '👧', word: 'Fille', translation: 'Daughter' },
+                        { icon: '👴', word: 'Grand-père', translation: 'Grandfather' },
+                        { icon: '👵', word: 'Grand-mère', translation: 'Grandmother' }
+                    ]
+                },
+                { 
+                    title: '🍎 La Nourriture', 
+                    desc: 'Discover French foods',
+                    vocab: [
+                        { icon: '🍎', word: 'Pomme', translation: 'Apple' },
+                        { icon: '🍌', word: 'Banane', translation: 'Banana' },
+                        { icon: '🍊', word: 'Orange', translation: 'Orange' },
+                        { icon: '🍇', word: 'Raisin', translation: 'Grape' },
+                        { icon: '🍓', word: 'Fraise', translation: 'Strawberry' },
+                        { icon: '🥐', word: 'Croissant', translation: 'Croissant' }
+                    ]
+                },
+                { 
+                    title: '🐶 Les Animaux', 
+                    desc: 'Meet animals',
+                    vocab: [
+                        { icon: '🐶', word: 'Chien', translation: 'Dog' },
+                        { icon: '🐱', word: 'Chat', translation: 'Cat' },
+                        { icon: '🐦', word: 'Oiseau', translation: 'Bird' },
+                        { icon: '🐟', word: 'Poisson', translation: 'Fish' },
+                        { icon: '🐰', word: 'Lapin', translation: 'Rabbit' },
+                        { icon: '🐴', word: 'Cheval', translation: 'Horse' }
+                    ]
+                },
+                { 
+                    title: '👋 Les Salutations', 
+                    desc: 'Say bonjour!',
+                    vocab: [
+                        { icon: '👋', word: 'Bonjour', translation: 'Hello' },
+                        { icon: '👋', word: 'Au revoir', translation: 'Goodbye' },
+                        { icon: '🌅', word: 'Bon matin', translation: 'Good morning' },
+                        { icon: '🌆', word: 'Bon après-midi', translation: 'Good afternoon' },
+                        { icon: '🌙', word: 'Bonne nuit', translation: 'Good night' },
+                        { icon: '🙏', word: 'Merci', translation: 'Thank you' }
+                    ]
+                }
             ],
             german: [
-                { title: '🎨 Farben', desc: 'Learn colors in German' },
-                { title: '🔢 Zahlen', desc: 'Count from eins to zehn' },
-                { title: '👨‍👩‍👧‍👦 Familie', desc: 'Learn family members' },
-                { title: '🍎 Essen', desc: 'Discover German foods' },
-                { title: '🐶 Tiere', desc: 'Meet animals' },
-                { title: '👋 Begrüßungen', desc: 'Say guten tag!' }
+                { 
+                    title: '🎨 Farben', 
+                    desc: 'Learn colors in German',
+                    vocab: [
+                        { icon: '🔴', word: 'Rot', translation: 'Red' },
+                        { icon: '🔵', word: 'Blau', translation: 'Blue' },
+                        { icon: '🟢', word: 'Grün', translation: 'Green' },
+                        { icon: '🟡', word: 'Gelb', translation: 'Yellow' },
+                        { icon: '🟠', word: 'Orange', translation: 'Orange' },
+                        { icon: '🟣', word: 'Lila', translation: 'Purple' }
+                    ]
+                },
+                { 
+                    title: '🔢 Zahlen', 
+                    desc: 'Count from eins to zehn',
+                    vocab: [
+                        { icon: '1️⃣', word: 'Eins', translation: 'One' },
+                        { icon: '2️⃣', word: 'Zwei', translation: 'Two' },
+                        { icon: '3️⃣', word: 'Drei', translation: 'Three' },
+                        { icon: '4️⃣', word: 'Vier', translation: 'Four' },
+                        { icon: '5️⃣', word: 'Fünf', translation: 'Five' },
+                        { icon: '6️⃣', word: 'Sechs', translation: 'Six' },
+                        { icon: '7️⃣', word: 'Sieben', translation: 'Seven' },
+                        { icon: '8️⃣', word: 'Acht', translation: 'Eight' },
+                        { icon: '9️⃣', word: 'Neun', translation: 'Nine' },
+                        { icon: '🔟', word: 'Zehn', translation: 'Ten' }
+                    ]
+                },
+                { 
+                    title: '👨‍👩‍👧‍👦 Familie', 
+                    desc: 'Learn family members',
+                    vocab: [
+                        { icon: '👨', word: 'Vater', translation: 'Father' },
+                        { icon: '👩', word: 'Mutter', translation: 'Mother' },
+                        { icon: '👦', word: 'Sohn', translation: 'Son' },
+                        { icon: '👧', word: 'Tochter', translation: 'Daughter' },
+                        { icon: '👴', word: 'Großvater', translation: 'Grandfather' },
+                        { icon: '👵', word: 'Großmutter', translation: 'Grandmother' }
+                    ]
+                },
+                { 
+                    title: '🍎 Essen', 
+                    desc: 'Discover German foods',
+                    vocab: [
+                        { icon: '🍎', word: 'Apfel', translation: 'Apple' },
+                        { icon: '🍌', word: 'Banane', translation: 'Banana' },
+                        { icon: '🍊', word: 'Orange', translation: 'Orange' },
+                        { icon: '🍇', word: 'Traube', translation: 'Grape' },
+                        { icon: '🍓', word: 'Erdbeere', translation: 'Strawberry' },
+                        { icon: '🥨', word: 'Brezel', translation: 'Pretzel' }
+                    ]
+                },
+                { 
+                    title: '🐶 Tiere', 
+                    desc: 'Meet animals',
+                    vocab: [
+                        { icon: '🐶', word: 'Hund', translation: 'Dog' },
+                        { icon: '🐱', word: 'Katze', translation: 'Cat' },
+                        { icon: '🐦', word: 'Vogel', translation: 'Bird' },
+                        { icon: '🐟', word: 'Fisch', translation: 'Fish' },
+                        { icon: '🐰', word: 'Hase', translation: 'Rabbit' },
+                        { icon: '🐴', word: 'Pferd', translation: 'Horse' }
+                    ]
+                },
+                { 
+                    title: '👋 Begrüßungen', 
+                    desc: 'Say guten tag!',
+                    vocab: [
+                        { icon: '👋', word: 'Hallo', translation: 'Hello' },
+                        { icon: '👋', word: 'Auf Wiedersehen', translation: 'Goodbye' },
+                        { icon: '🌅', word: 'Guten Morgen', translation: 'Good morning' },
+                        { icon: '🌆', word: 'Guten Tag', translation: 'Good day' },
+                        { icon: '🌙', word: 'Gute Nacht', translation: 'Good night' },
+                        { icon: '🙏', word: 'Danke', translation: 'Thank you' }
+                    ]
+                }
             ],
             chinese: [
-                { title: '🎨 Colors 颜色', desc: 'Learn colors in Chinese' },
-                { title: '🔢 Numbers 数字', desc: 'Count from 一 to 十' },
-                { title: '👨‍👩‍👧‍👦 Family 家庭', desc: 'Learn family members' },
-                { title: '🍎 Food 食物', desc: 'Discover Chinese foods' },
-                { title: '🐶 Animals 动物', desc: 'Meet animals' },
-                { title: '👋 Greetings 问候', desc: 'Say 你好!' }
+                { 
+                    title: '🎨 Colors 颜色', 
+                    desc: 'Learn colors in Chinese',
+                    vocab: [
+                        { icon: '🔴', word: '红色 (Hóngsè)', translation: 'Red' },
+                        { icon: '🔵', word: '蓝色 (Lán sè)', translation: 'Blue' },
+                        { icon: '🟢', word: '绿色 (Lǜsè)', translation: 'Green' },
+                        { icon: '🟡', word: '黄色 (Huángsè)', translation: 'Yellow' },
+                        { icon: '🟠', word: '橙色 (Chéngsè)', translation: 'Orange' },
+                        { icon: '🟣', word: '紫色 (Zǐsè)', translation: 'Purple' }
+                    ]
+                },
+                { 
+                    title: '🔢 Numbers 数字', 
+                    desc: 'Count from 一 to 十',
+                    vocab: [
+                        { icon: '1️⃣', word: '一 (Yī)', translation: 'One' },
+                        { icon: '2️⃣', word: '二 (Èr)', translation: 'Two' },
+                        { icon: '3️⃣', word: '三 (Sān)', translation: 'Three' },
+                        { icon: '4️⃣', word: '四 (Sì)', translation: 'Four' },
+                        { icon: '5️⃣', word: '五 (Wǔ)', translation: 'Five' },
+                        { icon: '6️⃣', word: '六 (Liù)', translation: 'Six' },
+                        { icon: '7️⃣', word: '七 (Qī)', translation: 'Seven' },
+                        { icon: '8️⃣', word: '八 (Bā)', translation: 'Eight' },
+                        { icon: '9️⃣', word: '九 (Jiǔ)', translation: 'Nine' },
+                        { icon: '🔟', word: '十 (Shí)', translation: 'Ten' }
+                    ]
+                },
+                { 
+                    title: '👨‍👩‍👧‍👦 Family 家庭', 
+                    desc: 'Learn family members',
+                    vocab: [
+                        { icon: '👨', word: '爸爸 (Bàba)', translation: 'Father' },
+                        { icon: '👩', word: '妈妈 (Māma)', translation: 'Mother' },
+                        { icon: '👦', word: '儿子 (Érzi)', translation: 'Son' },
+                        { icon: '👧', word: '女儿 (Nǚér)', translation: 'Daughter' },
+                        { icon: '👴', word: '爷爷 (Yéye)', translation: 'Grandfather' },
+                        { icon: '👵', word: '奶奶 (Nǎinai)', translation: 'Grandmother' }
+                    ]
+                },
+                { 
+                    title: '🍎 Food 食物', 
+                    desc: 'Discover Chinese foods',
+                    vocab: [
+                        { icon: '🍎', word: '苹果 (Píngguǒ)', translation: 'Apple' },
+                        { icon: '🍌', word: '香蕉 (Xiāngjiāo)', translation: 'Banana' },
+                        { icon: '🍊', word: '橙子 (Chéngzi)', translation: 'Orange' },
+                        { icon: '🍇', word: '葡萄 (Pútáo)', translation: 'Grape' },
+                        { icon: '🍓', word: '草莓 (Cǎoméi)', translation: 'Strawberry' },
+                        { icon: '🍚', word: '米饭 (Mǐfàn)', translation: 'Rice' }
+                    ]
+                },
+                { 
+                    title: '🐶 Animals 动物', 
+                    desc: 'Meet animals',
+                    vocab: [
+                        { icon: '🐶', word: '狗 (Gǒu)', translation: 'Dog' },
+                        { icon: '🐱', word: '猫 (Māo)', translation: 'Cat' },
+                        { icon: '🐦', word: '鸟 (Niǎo)', translation: 'Bird' },
+                        { icon: '🐟', word: '鱼 (Yú)', translation: 'Fish' },
+                        { icon: '🐰', word: '兔子 (Tùzi)', translation: 'Rabbit' },
+                        { icon: '🐴', word: '马 (Mǎ)', translation: 'Horse' }
+                    ]
+                },
+                { 
+                    title: '👋 Greetings 问候', 
+                    desc: 'Say 你好!',
+                    vocab: [
+                        { icon: '👋', word: '你好 (Nǐ hǎo)', translation: 'Hello' },
+                        { icon: '👋', word: '再见 (Zàijiàn)', translation: 'Goodbye' },
+                        { icon: '🌅', word: '早上好 (Zǎoshang hǎo)', translation: 'Good morning' },
+                        { icon: '🌆', word: '下午好 (Xiàwǔ hǎo)', translation: 'Good afternoon' },
+                        { icon: '🌙', word: '晚安 (Wan an)', translation: 'Good night' },
+                        { icon: '🙏', word: '谢谢 (Xièxiè)', translation: 'Thank you' }
+                    ]
+                }
             ],
             japanese: [
-                { title: '🎨 Colors 色', desc: 'Learn colors in Japanese' },
-                { title: '🔢 Numbers 数字', desc: 'Count from 一 to 十' },
-                { title: '👨‍👩‍👧‍👦 Family 家族', desc: 'Learn family members' },
-                { title: '🍎 Food 食べ物', desc: 'Discover Japanese foods' },
-                { title: '🐶 Animals 動物', desc: 'Meet animals' },
-                { title: '👋 Greetings 挨拶', desc: 'Say こんにちは!' }
+                { 
+                    title: '🎨 Colors 色', 
+                    desc: 'Learn colors in Japanese',
+                    vocab: [
+                        { icon: '🔴', word: '赤 (Aka)', translation: 'Red' },
+                        { icon: '🔵', word: '青 (Ao)', translation: 'Blue' },
+                        { icon: '🟢', word: '緑 (Midori)', translation: 'Green' },
+                        { icon: '🟡', word: '黄色 (Kiiro)', translation: 'Yellow' },
+                        { icon: '🟠', word: 'オレンジ (Orenji)', translation: 'Orange' },
+                        { icon: '🟣', word: '紫 (Murasaki)', translation: 'Purple' }
+                    ]
+                },
+                { 
+                    title: '🔢 Numbers 数字', 
+                    desc: 'Count from 一 to 十',
+                    vocab: [
+                        { icon: '1️⃣', word: '一 (Ichi)', translation: 'One' },
+                        { icon: '2️⃣', word: '二 (Ni)', translation: 'Two' },
+                        { icon: '3️⃣', word: '三 (San)', translation: 'Three' },
+                        { icon: '4️⃣', word: '四 (Shi/Yon)', translation: 'Four' },
+                        { icon: '5️⃣', word: '五 (Go)', translation: 'Five' },
+                        { icon: '6️⃣', word: '六 (Roku)', translation: 'Six' },
+                        { icon: '7️⃣', word: '七 (Shichi/Nana)', translation: 'Seven' },
+                        { icon: '8️⃣', word: '八 (Hachi)', translation: 'Eight' },
+                        { icon: '9️⃣', word: '九 (Kyū)', translation: 'Nine' },
+                        { icon: '🔟', word: '十 (Jū)', translation: 'Ten' }
+                    ]
+                },
+                { 
+                    title: '👨‍👩‍👧‍👦 Family 家族', 
+                    desc: 'Learn family members',
+                    vocab: [
+                        { icon: '👨', word: '父 (Chichi)', translation: 'Father' },
+                        { icon: '👩', word: '母 (Haha)', translation: 'Mother' },
+                        { icon: '👦', word: '息子 (Musuko)', translation: 'Son' },
+                        { icon: '👧', word: '娘 (Musume)', translation: 'Daughter' },
+                        { icon: '👴', word: '祖父 (Sofu)', translation: 'Grandfather' },
+                        { icon: '👵', word: '祖母 (Sobo)', translation: 'Grandmother' }
+                    ]
+                },
+                { 
+                    title: '🍎 Food 食べ物', 
+                    desc: 'Discover Japanese foods',
+                    vocab: [
+                        { icon: '🍎', word: 'りんご (Ringo)', translation: 'Apple' },
+                        { icon: '🍌', word: 'バナナ (Banana)', translation: 'Banana' },
+                        { icon: '🍊', word: 'オレンジ (Orenji)', translation: 'Orange' },
+                        { icon: '🍇', word: 'ぶどう (Budō)', translation: 'Grape' },
+                        { icon: '🍓', word: 'いちご (Ichigo)', translation: 'Strawberry' },
+                        { icon: '🍣', word: '寿司 (Sushi)', translation: 'Sushi' }
+                    ]
+                },
+                { 
+                    title: '🐶 Animals 動物', 
+                    desc: 'Meet animals',
+                    vocab: [
+                        { icon: '🐶', word: '犬 (Inu)', translation: 'Dog' },
+                        { icon: '🐱', word: '猫 (Neko)', translation: 'Cat' },
+                        { icon: '🐦', word: '鳥 (Tori)', translation: 'Bird' },
+                        { icon: '🐟', word: '魚 (Sakana)', translation: 'Fish' },
+                        { icon: '🐰', word: 'うさぎ (Usagi)', translation: 'Rabbit' },
+                        { icon: '🐴', word: '馬 (Uma)', translation: 'Horse' }
+                    ]
+                },
+                { 
+                    title: '👋 Greetings 挨拶', 
+                    desc: 'Say こんにちは!',
+                    vocab: [
+                        { icon: '👋', word: 'こんにちは (Konnichiwa)', translation: 'Hello' },
+                        { icon: '👋', word: 'さようなら (Sayōnara)', translation: 'Goodbye' },
+                        { icon: '🌅', word: 'おはよう (Ohayō)', translation: 'Good morning' },
+                        { icon: '🌆', word: 'こんにちは (Konnichiwa)', translation: 'Good afternoon' },
+                        { icon: '🌙', word: 'おやすみ (Oyasumi)', translation: 'Good night' },
+                        { icon: '🙏', word: 'ありがとう (Arigatō)', translation: 'Thank you' }
+                    ]
+                }
             ],
             italian: [
-                { title: '🎨 I Colori', desc: 'Learn colors in Italian' },
-                { title: '🔢 I Numeri', desc: 'Count from uno to dieci' },
-                { title: '👨‍👩‍👧‍👦 La Famiglia', desc: 'Learn family members' },
-                { title: '🍎 Il Cibo', desc: 'Discover Italian foods' },
-                { title: '🐶 Gli Animali', desc: 'Meet animals' },
-                { title: '👋 I Saluti', desc: 'Say ciao!' }
+                { 
+                    title: '🎨 I Colori', 
+                    desc: 'Learn colors in Italian',
+                    vocab: [
+                        { icon: '🔴', word: 'Rosso', translation: 'Red' },
+                        { icon: '🔵', word: 'Blu', translation: 'Blue' },
+                        { icon: '🟢', word: 'Verde', translation: 'Green' },
+                        { icon: '🟡', word: 'Giallo', translation: 'Yellow' },
+                        { icon: '🟠', word: 'Arancione', translation: 'Orange' },
+                        { icon: '🟣', word: 'Viola', translation: 'Purple' }
+                    ]
+                },
+                { 
+                    title: '🔢 I Numeri', 
+                    desc: 'Count from uno to dieci',
+                    vocab: [
+                        { icon: '1️⃣', word: 'Uno', translation: 'One' },
+                        { icon: '2️⃣', word: 'Due', translation: 'Two' },
+                        { icon: '3️⃣', word: 'Tre', translation: 'Three' },
+                        { icon: '4️⃣', word: 'Quattro', translation: 'Four' },
+                        { icon: '5️⃣', word: 'Cinque', translation: 'Five' },
+                        { icon: '6️⃣', word: 'Sei', translation: 'Six' },
+                        { icon: '7️⃣', word: 'Sette', translation: 'Seven' },
+                        { icon: '8️⃣', word: 'Otto', translation: 'Eight' },
+                        { icon: '9️⃣', word: 'Nove', translation: 'Nine' },
+                        { icon: '🔟', word: 'Dieci', translation: 'Ten' }
+                    ]
+                },
+                { 
+                    title: '👨‍👩‍👧‍👦 La Famiglia', 
+                    desc: 'Learn family members',
+                    vocab: [
+                        { icon: '👨', word: 'Padre', translation: 'Father' },
+                        { icon: '👩', word: 'Madre', translation: 'Mother' },
+                        { icon: '👦', word: 'Figlio', translation: 'Son' },
+                        { icon: '👧', word: 'Figlia', translation: 'Daughter' },
+                        { icon: '👴', word: 'Nonno', translation: 'Grandfather' },
+                        { icon: '👵', word: 'Nonna', translation: 'Grandmother' }
+                    ]
+                },
+                { 
+                    title: '🍎 Il Cibo', 
+                    desc: 'Discover Italian foods',
+                    vocab: [
+                        { icon: '🍎', word: 'Mela', translation: 'Apple' },
+                        { icon: '🍌', word: 'Banana', translation: 'Banana' },
+                        { icon: '🍊', word: 'Arancia', translation: 'Orange' },
+                        { icon: '🍇', word: 'Uva', translation: 'Grape' },
+                        { icon: '🍓', word: 'Fragola', translation: 'Strawberry' },
+                        { icon: '🍕', word: 'Pizza', translation: 'Pizza' }
+                    ]
+                },
+                { 
+                    title: '🐶 Gli Animali', 
+                    desc: 'Meet animals',
+                    vocab: [
+                        { icon: '🐶', word: 'Cane', translation: 'Dog' },
+                        { icon: '🐱', word: 'Gatto', translation: 'Cat' },
+                        { icon: '🐦', word: 'Uccello', translation: 'Bird' },
+                        { icon: '🐟', word: 'Pesce', translation: 'Fish' },
+                        { icon: '🐰', word: 'Coniglio', translation: 'Rabbit' },
+                        { icon: '🐴', word: 'Cavallo', translation: 'Horse' }
+                    ]
+                },
+                { 
+                    title: '👋 I Saluti', 
+                    desc: 'Say ciao!',
+                    vocab: [
+                        { icon: '👋', word: 'Ciao', translation: 'Hello' },
+                        { icon: '👋', word: 'Arrivederci', translation: 'Goodbye' },
+                        { icon: '🌅', word: 'Buongiorno', translation: 'Good morning' },
+                        { icon: '🌆', word: 'Buon pomeriggio', translation: 'Good afternoon' },
+                        { icon: '🌙', word: 'Buonanotte', translation: 'Good night' },
+                        { icon: '🙏', word: 'Grazie', translation: 'Thank you' }
+                    ]
+                }
             ]
         };
 
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function scrollToLanguages() {
+            const languagesSection = document.getElementById('languagesSection');
+            if (languagesSection) {
+                languagesSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
         function openLanguage(lang) {
-            const homePage = document.getElementById('homePage');
-            const learningPage = document.getElementById('learningPage');
+            currentLanguage = lang;
             const languageTitle = document.getElementById('languageTitle');
             const lessonGrid = document.getElementById('lessonGrid');
             
-            // Hide home, show learning page
-            homePage.style.display = 'none';
-            learningPage.classList.add('active');
+            showPage('learningPage');
             
-            // Set title
             languageTitle.textContent = lang.charAt(0).toUpperCase() + lang.slice(1) + ' Lessons';
             
-            // Clear and populate lessons
             lessonGrid.innerHTML = '';
-            lessons[lang].forEach(lesson => {
+            lessons[lang].forEach((lesson, index) => {
                 const card = document.createElement('div');
                 card.className = 'lesson-card';
                 card.innerHTML = `
                     <h4>${lesson.title}</h4>
                     <p>${lesson.desc}</p>
                 `;
-                card.onclick = () => alert(`Starting lesson: ${lesson.title}\n\nThis is where the interactive lesson would begin! You can add games, quizzes, and activities here.`);
+                card.onclick = () => openLesson(lang, index);
                 lessonGrid.appendChild(card);
             });
         }
 
-        function goBack() {
-            const homePage = document.getElementById('homePage');
-            const learningPage = document.getElementById('learningPage');
+        function openLesson(lang, lessonIndex) {
+            const lesson = lessons[lang][lessonIndex];
+            const lessonTitle = document.getElementById('lessonTitle');
+            const lessonDesc = document.getElementById('lessonDesc');
+            const vocabGrid = document.getElementById('vocabGrid');
             
-            homePage.style.display = 'block';
-            learningPage.classList.remove('active');
+            showPage('lessonPage');
+            
+            lessonTitle.textContent = lesson.title;
+            lessonDesc.textContent = lesson.desc;
+            
+            vocabGrid.innerHTML = '';
+            lesson.vocab.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'vocab-card';
+                card.innerHTML = `
+                    <div class="vocab-icon">${item.icon}</div>
+                    <div class="vocab-word">${item.word}</div>
+                    <div class="vocab-translation">${item.translation}</div>
+                `;
+                card.onclick = () => {
+                    card.style.transform = 'scale(1.2) rotate(5deg)';
+                    setTimeout(() => {
+                        card.style.transform = 'scale(1)';
+                    }, 300);
+                };
+                vocabGrid.appendChild(card);
+            });
+        }
+
+        function backToLessons() {
+            openLanguage(currentLanguage);
         }
     </script>
 </body>
